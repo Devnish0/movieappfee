@@ -1,0 +1,147 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=DM+Sans:wght@400;500;700&display=swap");
+
+:root {
+  --bg: #e9ecf1;
+  --surface: #f7f8fa;
+  --ink: #161a23;
+  --muted: #5a6272;
+  --line: #cfd4de;
+  --accent: #2d46ff;
+  --accent-ink: #ffffff;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141824;
+    --surface: #1c2131;
+    --ink: #eceef4;
+    --muted: #98a1b5;
+    --line: #2d3448;
+    --accent: #6d7fff;
+    --accent-ink: #10131f;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "DM Sans", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 72px 24px 96px;
+}
+
+h1 {
+  max-width: 14ch;
+  margin: 0 0 32px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+form {
+  display: flex;
+  max-width: 720px;
+  margin-bottom: 40px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+form:focus-within {
+  border-color: var(--accent);
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.1rem;
+}
+
+input:focus {
+  outline: none;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+button {
+  padding: 0 28px;
+  border: 0;
+  background: var(--ink);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+p {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 32px 20px;
+}
+
+li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--line);
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-top: 40px;
+  }
+
+  button {
+    padding: 0 18px;
+  }
+}
